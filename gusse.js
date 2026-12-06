@@ -5,7 +5,7 @@ const message = document.getElementById("message");
 const restartBtn = document.getElementById("restartBtn");
 const attempts = document.getElementById("attempts");
 const dots = document.querySelectorAll(".dot");
-let x = Math.floor(Math.random() * 10) + 1;
+let x = Math.floor(Math.random() * 100) + 1;
 let count = 0;
 let won = false;
 Btn.addEventListener("click", () => {
@@ -18,6 +18,7 @@ Btn.addEventListener("click", () => {
         message.innerHTML = "خلص ربحناك ذوق بقا";
         return;
     }
+
     if (inp.value.trim() === "") {
         message.innerHTML = "ادخل رقم يا اهبل";
     }
@@ -29,13 +30,12 @@ Btn.addEventListener("click", () => {
         restartBtn.style = "display : block";
 
 
-        if (count <= 5 && countwin > 1) {
+        if (count <= 5) {
             message.innerHTML = "خلص ربحناك ذوق بقا";
         }
     }
     else if (inp.value.trim() != x && inp.value.trim() !== "") {
         for (let i = 0; i < count; i++) {
-
             dots[i].style.backgroundColor = "red";
         }
         if (inp.value.trim() > x) {
@@ -60,7 +60,7 @@ restartBtn.addEventListener("click", () => {
     count = 0;
     mystery.innerHTML = "?";
     inp.value = "";
-    x = Math.floor(Math.random() * 10) + 1;
+    x = Math.floor(Math.random() * 100) + 1;
     restartBtn.style = "display : none";
     message.innerHTML = "";
     won = false;
